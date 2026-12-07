@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const KEY = "bebe:tema";
+const KEY = "bebe:visual";
 
 export default function useTheme() {
   const [dark, setDark] = useState(() => {
