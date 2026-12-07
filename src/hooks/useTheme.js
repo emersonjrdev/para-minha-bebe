@@ -5,9 +5,9 @@ const KEY = "bebe:tema";
 export default function useTheme() {
   const [dark, setDark] = useState(() => {
     try {
-      return localStorage.getItem(KEY) === "escuro";
+      return localStorage.getItem(KEY) !== "claro"; // noturno por padrão
     } catch {
-      return false;
+      return true;
     }
   });
 
