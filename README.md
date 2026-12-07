@@ -3,6 +3,10 @@
 Site de presente: contador do tempo juntos (desde 22/04/2022), carta, "Te amo porque...", linha do tempo,
 nossa música (A Cera — O Surto, pelo player do Spotify), galeria com upload de fotos e surpresas.
 
+Visual "noite estrelada": azul-meia-noite, dourado e rosa, fotos em polaroid e tema claro opcional.
+
+**No ar:** https://para-minha-bebe.vercel.app/
+
 ## Como rodar
 
 ```bash
