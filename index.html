@@ -21,7 +21,7 @@
     <script>
       // tema noturno por padrão, aplicado antes de pintar a tela
       try {
-        if (localStorage.getItem("bebe:tema") !== "claro") document.documentElement.classList.add("dark");
+        if (localStorage.getItem("bebe:visual") !== "claro") document.documentElement.classList.add("dark");
       } catch (e) {
         document.documentElement.classList.add("dark");
       }
