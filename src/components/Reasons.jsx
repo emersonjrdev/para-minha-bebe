@@ -7,20 +7,21 @@ export default function Reasons() {
     <section id="motivos" aria-labelledby="titulo-motivos" className="px-5 py-20 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-5xl">
         <SectionTitle id="titulo-motivos" eyebrow="Motivos" title="Te amo porque..." />
-        <ol className="grid gap-x-12 sm:grid-cols-2">
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {motivos.map((item, index) => (
             <Reveal
               as="li"
               key={item}
-              delay={(index % 2) * 120}
-              className={`group flex items-baseline gap-5 border-t border-wine/10 py-6 sm:py-8 ${
-                index === motivos.length - 1 && motivos.length % 2 === 1 ? "sm:col-span-2 sm:mx-auto sm:max-w-[calc(50%-1.5rem)] sm:w-full" : ""
+              delay={(index % 3) * 110}
+              className={`group relative overflow-hidden rounded-[1.5rem] border border-wine/15 bg-paper-2/60 p-6 backdrop-blur transition duration-500 ease-suave hover:-translate-y-1 hover:border-wine/40 ${
+                index === motivos.length - 1 && motivos.length % 3 === 2 ? "lg:col-span-1" : ""
               }`}
             >
-              <span className="font-display tabular w-10 shrink-0 text-3xl font-light italic text-rose transition-transform duration-500 ease-suave group-hover:-translate-y-1 sm:text-4xl">
-                {String(index + 1).padStart(2, "0")}
+              <span className="font-hand text-3xl text-rose">#{index + 1}</span>
+              <span className="absolute right-5 top-5 text-wine/60 transition group-hover:rotate-45 group-hover:text-wine" aria-hidden="true">
+                ✦
               </span>
-              <span className="text-lg leading-relaxed text-ink sm:text-xl">{item}</span>
+              <p className="font-display mt-3 text-2xl leading-snug text-ink">{item}</p>
             </Reveal>
           ))}
         </ol>

@@ -36,13 +36,13 @@ export default function PhotoCarousel({ photos, onOpen }) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="relative">
-      <div
-        className="absolute -inset-2.5 rotate-[2.5deg] rounded-[2.3rem] border border-wine/10 bg-paper-2 sm:-inset-3.5"
+      <div className="polaroid relative mx-auto -rotate-2 transition-transform duration-700 ease-suave hover:rotate-0">
+      <span
+        className="absolute -top-3 left-1/2 h-7 w-24 -translate-x-1/2 rotate-[3deg] rounded-sm bg-[#f3e3b8]/80 shadow-sm"
         aria-hidden="true"
       />
       <div
-        className="photo-frame relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper-2"
+        className="relative aspect-[4/5] overflow-hidden rounded-[3px] bg-neutral-200"
         onPointerDown={(e) => (startX.current = e.clientX)}
         onPointerUp={(e) => {
           if (startX.current === null) return;
@@ -69,11 +69,6 @@ export default function PhotoCarousel({ photos, onOpen }) {
             transition={{ duration: reduce ? 0.2 : 1.1, ease: [0.22, 1, 0.36, 1] }}
           />
         </AnimatePresence>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-          <p className="font-display text-xl italic sm:text-2xl">Eu te amo, Bebê ❤️</p>
-          <p className="mt-1 text-sm text-white/85">A cada segundo com você, tudo vale a pena.</p>
-        </div>
         <button
           type="button"
           onClick={() => onOpen(index % total)}
@@ -83,6 +78,9 @@ export default function PhotoCarousel({ photos, onOpen }) {
           <Expand size={17} />
         </button>
       </div>
+      <p className="font-hand absolute inset-x-0 bottom-2.5 text-center text-2xl text-[#2a2440]">
+        Eu te amo, Bebê ❤️
+      </p>
       </div>
 
       {total > 1 && (

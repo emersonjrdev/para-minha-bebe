@@ -26,26 +26,28 @@ export default function Gallery({ photos, onOpen, onAdd, canDelete, onDelete }) 
             <p className="mt-2 text-sm text-ink-soft">Toque em “Adicionar fotos” para guardar os primeiros momentos.</p>
           </Reveal>
         )}
-        <ul className="columns-2 gap-3 sm:gap-4 md:columns-3 lg:gap-5">
+        <ul className="columns-2 gap-4 sm:gap-6 md:columns-3 lg:gap-8">
           {photos.map((photo, index) => (
             <Reveal
               as="li"
               key={photo.id}
               delay={(index % 3) * 90}
-              className="group relative mb-3 break-inside-avoid sm:mb-4 lg:mb-5"
+              className="group relative mb-5 break-inside-avoid sm:mb-7 lg:mb-9"
             >
               <button
                 type="button"
                 onClick={() => onOpen(index)}
                 aria-label={`Abrir foto ${index + 1} de ${photos.length}`}
-                className="photo-frame block w-full overflow-hidden rounded-2xl bg-paper-2"
+                className={`polaroid block w-full !pb-3 transition duration-500 ease-suave hover:z-10 hover:rotate-0 hover:scale-[1.02] ${
+                  ["-rotate-2", "rotate-1", "rotate-2", "-rotate-1"][index % 4]
+                }`}
               >
                 <img
                   src={photo.thumb}
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="w-full transition duration-700 ease-suave group-hover:scale-[1.04]"
+                  className="w-full rounded-[2px]"
                 />
               </button>
               {canDelete && photo.enviada && (

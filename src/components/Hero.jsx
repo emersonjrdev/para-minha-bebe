@@ -8,15 +8,6 @@ const linkPrimario =
 const linkSecundario =
   "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-wine/25 px-6 text-sm font-semibold text-wine transition duration-300 hover:border-wine/50 hover:bg-wine/5";
 
-function Unidade({ valor, rotulo }) {
-  return (
-    <div className="min-w-[4.75rem] border-l border-wine/15 pl-3 first:border-0 first:pl-0 sm:min-w-[5.75rem] sm:pl-4">
-      <p className="font-display tabular text-2xl text-ink sm:text-3xl">{String(valor).padStart(2, "0")}</p>
-      <p className="text-[0.7rem] uppercase tracking-[0.18em] text-ink-soft">{rotulo}</p>
-    </div>
-  );
-}
-
 export default function Hero({ counter, photos, onOpenPhoto, started }) {
   const reduce = useReducedMotion();
   const anim = (delay) =>
@@ -32,7 +23,7 @@ export default function Hero({ counter, photos, onOpenPhoto, started }) {
     <section
       id="inicio"
       aria-labelledby="titulo-principal"
-      className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-12 px-5 pb-16 pt-28 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pt-24"
+      className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-12 px-5 pb-16 pt-28 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:pt-24"
     >
       <div
         className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-blush/45 blur-3xl lg:left-1/3"
@@ -57,18 +48,23 @@ export default function Hero({ counter, photos, onOpenPhoto, started }) {
             Tempo juntinhos em tempo real
           </p>
           <div role="timer" aria-live="off" aria-label={`Juntos há ${counter.text}`}>
-            <p className="mt-2 flex items-baseline gap-3" aria-hidden="true">
-              <span className="font-display tabular text-7xl font-light leading-none text-wine sm:text-8xl">
-                {counter.days}
-              </span>
-              <span className="font-display text-3xl italic text-ink sm:text-4xl">
-                {counter.days === 1 ? "dia" : "dias"}
-              </span>
-            </p>
-            <div className="mt-5 flex" aria-hidden="true">
-              <Unidade valor={counter.hours} rotulo="horas" />
-              <Unidade valor={counter.minutes} rotulo="minutos" />
-              <Unidade valor={counter.seconds} rotulo="segundos" />
+            <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-3" aria-hidden="true">
+              {[
+                [counter.days, counter.days === 1 ? "dia" : "dias"],
+                [counter.hours, "horas"],
+                [counter.minutes, "min"],
+                [counter.seconds, "seg"],
+              ].map(([valor, rotulo], i) => (
+                <div
+                  key={rotulo}
+                  className={`rounded-2xl border border-wine/20 bg-paper-2/70 px-2 py-3 text-center backdrop-blur ${i === 0 ? "border-wine/50" : ""}`}
+                >
+                  <p className="font-display tabular text-3xl leading-none text-wine sm:text-4xl">
+                    {i === 0 ? valor : String(valor).padStart(2, "0")}
+                  </p>
+                  <p className="mt-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ink-soft">{rotulo}</p>
+                </div>
+              ))}
             </div>
           </div>
           <p className="mt-5 text-sm text-ink-soft">Desde {dataInicioTexto}</p>
@@ -86,7 +82,7 @@ export default function Hero({ counter, photos, onOpenPhoto, started }) {
       </div>
 
       <motion.div
-        className="relative mx-auto w-full max-w-[26rem] lg:max-w-none"
+        className="relative mx-auto w-full max-w-[22rem] lg:order-first lg:max-w-[26rem]"
         {...(reduce
           ? {}
           : {
@@ -98,19 +94,19 @@ export default function Hero({ counter, photos, onOpenPhoto, started }) {
         {photos.length ? (
           <PhotoCarousel photos={photos} onOpen={onOpenPhoto} />
         ) : (
-          <div className="relative">
-            <div
-              className="absolute -inset-2.5 rotate-[2.5deg] rounded-[2.3rem] border border-wine/10 bg-paper-2 sm:-inset-3.5"
+          <div className="polaroid relative mx-auto -rotate-2">
+            <span
+              className="absolute -top-3 left-1/2 h-7 w-24 -translate-x-1/2 rotate-[3deg] rounded-sm bg-[#f3e3b8]/80 shadow-sm"
               aria-hidden="true"
             />
-            <div className="photo-frame relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[2rem] bg-gradient-to-b from-blush/60 to-paper-2 p-8 text-center">
+            <div className="grid aspect-[4/5] place-items-center rounded-[3px] bg-gradient-to-b from-[#1b1f45] to-[#2c2560] p-8 text-center text-white">
               <div>
-                <Heart size={30} className="heartbeat mx-auto text-rose" fill="currentColor" aria-hidden="true" />
-                <p className="font-display mt-6 text-5xl font-light italic text-wine">22.04.22</p>
-                <p className="mt-3 text-ink-soft">o dia em que tudo começou</p>
-                <p className="font-display mt-10 text-xl italic text-ink">Eu te amo, Bebê ❤️</p>
+                <Heart size={28} className="heartbeat mx-auto text-[#f4a8bc]" fill="currentColor" aria-hidden="true" />
+                <p className="font-display mt-6 text-5xl italic text-[#e7c27d]">22.04.22</p>
+                <p className="mt-3 text-white/75">o dia em que tudo começou</p>
               </div>
             </div>
+            <p className="font-hand absolute inset-x-0 bottom-2.5 text-center text-2xl text-[#2a2440]">Eu te amo, Bebê ❤️</p>
           </div>
         )}
       </motion.div>
