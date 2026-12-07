@@ -14,8 +14,9 @@ export default {
         blush: "rgb(var(--blush) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-        serif: ["Fraunces", "Georgia", "Times New Roman", "serif"],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        romantic: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        hand: ['Caveat', 'cursive'],
       },
       transitionTimingFunction: {
         suave: "cubic-bezier(0.22, 1, 0.36, 1)",

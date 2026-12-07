@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Para a minha Bebê ❤️</title>
     <meta name="description" content="Um cantinho feito com carinho para a minha Bebê: nossa história, nossa música e nossas fotos." />
-    <meta name="theme-color" content="#faf5ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#140b0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0d1024" />
     <meta name="color-scheme" content="light dark" />
 
     <meta property="og:type" content="website" />
@@ -19,12 +18,20 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <script>
+      // tema noturno por padrão, aplicado antes de pintar a tela
+      try {
+        if (localStorage.getItem("bebe:tema") !== "claro") document.documentElement.classList.add("dark");
+      } catch (e) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
     <link rel="icon" href="/heart.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/heart.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
